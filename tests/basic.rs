@@ -3,7 +3,7 @@ use once_cell::sync::Lazy;
 use std::io::{self, Read};
 use std::path::PathBuf;
 use time::OffsetDateTime;
-use utmp_classic::{parse_from_path, Utmp32Parser, Utmp64Parser, UtmpEntry};
+use utmp_classic::{Utmp32Parser, UtmpEntry};
 
 static SAMPLES_PATH: Lazy<PathBuf> =
     Lazy::new(|| PathBuf::from_iter(&[env!("CARGO_MANIFEST_DIR"), "tests", "samples"]));
@@ -13,16 +13,13 @@ fn timestamp(nanos: i128) -> OffsetDateTime {
 }
 
 fn get_basic_expected() -> Vec<UtmpEntry> {
-    vec![
-        UtmpEntry::UTMP {
-            line: "ttyC3".to_owned(),
-            user: "jadi".to_owned(),
-            host: "".to_owned(),
-            time: timestamp(1714663553_000000_000),
-        },
-    ]
+    vec![UtmpEntry::UTMP {
+        line: "ttyC3".to_owned(),
+        user: "jadi".to_owned(),
+        host: "".to_owned(),
+        time: timestamp(1714663553_000000_000),
+    }]
 }
-
 
 #[test]
 fn parse_basic32() -> Result<()> {
