@@ -19,7 +19,7 @@ pub enum UtmpEntry {
         /// Session ID (`getsid(2)`)
         time: OffsetDateTime,
         // TODO: Figure out the correct byte order to parse the address
-    },    
+    },
 }
 
 impl<'a> TryFrom<&'a utmp32> for UtmpEntry {
@@ -43,10 +43,10 @@ impl<'a> TryFrom<&'a utmp64> for UtmpEntry {
 
     fn try_from(from: &utmp64) -> Result<Self, UtmpError> {
         Ok(UtmpEntry::UTMP {
-                line: string_from_bytes(&from.ut_line).map_err(UtmpError::InvalidLine)?,
-                user: string_from_bytes(&from.ut_user).map_err(UtmpError::InvalidUser)?,
-                host: string_from_bytes(&from.ut_host).map_err(UtmpError::InvalidHost)?,
-                time: time_from_tv(from.ut_tv)?,
+            line: string_from_bytes(&from.ut_line).map_err(UtmpError::InvalidLine)?,
+            user: string_from_bytes(&from.ut_user).map_err(UtmpError::InvalidUser)?,
+            host: string_from_bytes(&from.ut_host).map_err(UtmpError::InvalidHost)?,
+            time: time_from_tv(from.ut_tv)?,
         })
     }
 }

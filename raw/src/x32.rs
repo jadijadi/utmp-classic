@@ -11,7 +11,6 @@ pub struct timeval {
     pub tv_usec: i32,
 }
 
-
 #[derive(Clone, Copy, FromBytes, Immutable, KnownLayout)]
 #[repr(C)]
 pub struct utmp {

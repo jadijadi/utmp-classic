@@ -13,16 +13,13 @@ fn timestamp(nanos: i128) -> OffsetDateTime {
 }
 
 fn get_basic_expected() -> Vec<UtmpEntry> {
-    vec![
-        UtmpEntry::UTMP {
-            line: "ttyC3".to_owned(),
-            user: "jadi".to_owned(),
-            host: "".to_owned(),
-            time: timestamp(1714663553_000000_000),
-        },
-    ]
+    vec![UtmpEntry::UTMP {
+        line: "ttyC3".to_owned(),
+        user: "jadi".to_owned(),
+        host: "".to_owned(),
+        time: timestamp(1714663553_000000_000),
+    }]
 }
-
 
 #[test]
 fn parse_basic32() -> Result<()> {
